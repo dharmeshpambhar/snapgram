@@ -201,6 +201,26 @@ async function seed() {
       console.log("Created 4 sample stories.");
     }
 
+    // Seed admin user if not exists
+    const existingAdmin = await User.findOne({ email: "admin@snapgram.com" });
+    if (!existingAdmin) {
+      const adminPassword = await bcrypt.hash("admin123", 10);
+      await User.create({
+        username: "snapgram_admin",
+        email: "admin@snapgram.com",
+        password: adminPassword,
+        role: "admin",
+        gender: "other",
+        bio: "Snapgram Platform Administrator",
+        profilePicture: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&h=300&fit=crop",
+      });
+      console.log("Created admin user: snapgram_admin (admin@snapgram.com)");
+    } else if (existingAdmin.role !== "admin") {
+      existingAdmin.role = "admin";
+      await existingAdmin.save();
+      console.log("Updated snapgram_admin role to admin.");
+    }
+
     console.log("Seeding completed successfully!");
     process.exit(0);
   } catch (err) {

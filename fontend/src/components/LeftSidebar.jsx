@@ -13,6 +13,7 @@ import {
   PlusSquare,
   Search,
   Settings,
+  Shield,
   Sparkles,
   Sun,
   Wand2,
@@ -75,6 +76,7 @@ const LeftSidebar = () => {
         Messages: () => navigate("/chat"),
         Search: () => navigate("/search"),
         Settings: () => navigate("/settings"),
+        Admin: () => navigate("/admin"),
         Notifications: () => setShowNotifications((prev) => !prev),
       };
       actions[action]?.();
@@ -89,6 +91,7 @@ const LeftSidebar = () => {
     if (text === "Search") return location.pathname === "/search";
     if (text === "Messages") return location.pathname.startsWith("/chat");
     if (text === "Settings") return location.pathname === "/settings" || location.pathname === "/account/edit";
+    if (text === "Admin") return location.pathname === "/admin";
     if (text === "Profile") return location.pathname.startsWith("/profile");
     return false;
   };
@@ -103,9 +106,10 @@ const LeftSidebar = () => {
       { icon: Heart, text: "Notifications", badge: likeNotification.length },
       { icon: PlusSquare, text: "Create" },
       { icon: Settings, text: "Settings" },
+      ...(user?.role === "admin" ? [{ icon: Shield, text: "Admin" }] : []),
       { isAvatar: true, text: "Profile" },
     ],
-    [likeNotification.length]
+    [likeNotification.length, user?.role]
   );
 
   return (

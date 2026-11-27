@@ -76,8 +76,13 @@ export const login = async (req, res) => {
             email: user.email,
             profilePicture: user.profilePicture,
             bio: user.bio,
+            website: user.website,
+            location: user.location,
+            gender: user.gender,
+            role: user.role,
             followers: user.followers,
             following: user.following,
+            bookmarks: user.bookmarks,
             posts: populatedPosts
         }
         return res.cookie('token', token, { httpOnly: true, sameSite: 'strict', maxAge: 1 * 24 * 60 * 60 * 1000 }).json({

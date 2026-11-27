@@ -9,6 +9,7 @@ import ChatPage from './components/ChatPage'
 import ExplorePage from './components/ExplorePage'
 import CreatorStudio from './components/CreatorStudio'
 import SettingsPage from './components/SettingsPage'
+import AdminPanel from './components/AdminPanel'
 import { io } from "socket.io-client";
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -46,6 +47,10 @@ const browserRouter = createBrowserRouter([
       {
         path: '/settings',
         element: <ProtectedRoutes><SettingsPage /></ProtectedRoutes>
+      },
+      {
+        path: '/admin',
+        element: <ProtectedRoutes><AdminPanel /></ProtectedRoutes>
       },
       {
         path: '/chat',
